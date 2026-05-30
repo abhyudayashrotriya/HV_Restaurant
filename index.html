@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foody Moody — Every Bite Tells A Story</title>
+  <meta name="description" content="Foody Moody — Crafted for food lovers. Served with passion." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="plate">
+        <svg viewBox="0 0 100 100" class="plate-icon" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg>
+        <div class="steam s1"></div>
+        <div class="steam s2"></div>
+      </div>
+      <h1 class="brand">Foody Moody</h1>
+      <div class="progress"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Custom cursor canvas -->
+  <canvas id="cursor-canvas" width="600" height="600" aria-hidden="true"></canvas>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <!-- Audio control -->
+  <button id="audio-toggle" aria-pressed="false" title="Play ambient music">♪</button>
+  <audio id="bg-audio" loop crossorigin="anonymous">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3f6e4b30c5.mp3?filename=relaxing-jazz-112629.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="#">Foody Moody</a>
+      <button class="hamburger" aria-expanded="false" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#specials">Specials</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#reservation">Reservation</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section id="home" class="hero" style="background-image: url('https://images.unsplash.com/photo-1543353071-087092ec393f?auto=format&fit=crop&w=2000&q=80');">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <h2 class="tag">Foody Moody</h2>
+        <h1 class="headline">Every Bite Tells A Story</h1>
+        <!-- Welcome animated slogan with per-letter particles -->
+        <div class="welcome-wrapper">
+          <h2 id="welcome-text" class="welcome-text">Welcome to Foody Moody</h2>
+        </div>
+        <p class="sub">Crafted for food lovers. Served with passion. Remembered forever.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#menu">Explore Menu</a>
+          <a class="btn" href="#reservation">Reserve Table</a>
+        </div>
+      </div>
+      <!-- Scratch-off offers content (under the scratch canvas) -->
+      <div class="scratch-content container" aria-hidden="false">
+        <div class="offers">
+          <h4 class="offers-title">Tasty Offers — Revealed Just For You</h4>
+          <div class="offers-grid">
+            <div class="offer-card">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1604908177522-8ef8c45b1f59?auto=format&fit=crop&w=800&q=80" alt="Truffle Pasta">
+              <div class="offer-info"><h5>Truffle Pasta</h5><p>20% off tonight</p></div>
+            </div>
+            <div class="offer-card">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1548365328-8f2eecf7d3a9?auto=format&fit=crop&w=800&q=80" alt="Smoky Pizza">
+              <div class="offer-info"><h5>Smoky Pizza</h5><p>Buy 1 Get 1 (Wed)</p></div>
+            </div>
+            <div class="offer-card">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80" alt="Chocolate Lava Cake">
+              <div class="offer-info"><h5>Chocolate Lava Cake</h5><p>Free dessert with mains</p></div>
+            </div>
+          </div>
+          <p class="offers-note">Left click and scratch the black card to reveal more delights.</p>
+        </div>
+      </div>
+      <!-- Canvas used as scratch-off overlay -->
+      <canvas id="scratch-canvas" class="scratch-canvas" aria-hidden="false"></canvas>
+      <div class="hero-parallax" aria-hidden="true"></div>
+    </section>
+
+    <!-- Floating Food Showcase -->
+    <section id="showcase" class="showcase container">
+      <h3 class="section-title">Floating Food Showcase</h3>
+      <div class="showcase-grid">
+        <!-- Each card: image, title, price, desc -->
+        <article class="food-card" data-tilt>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1604908177522-8ef8c45b1f59?auto=format&fit=crop&w=800&q=80" alt="Truffle Pasta">
+          <div class="info">
+            <h4>Truffle Pasta <span class="price">$22</span></h4>
+            <p>Silky pasta, shaved truffle, parmesan foam.</p>
+          </div>
+        </article>
+        <article class="food-card" data-tilt>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1548365328-8f2eecf7d3a9?auto=format&fit=crop&w=800&q=80" alt="Smoky Pizza">
+          <div class="info">
+            <h4>Smoky Pizza <span class="price">$18</span></h4>
+            <p>Wood-fired crust with smoked mozzarella.</p>
+          </div>
+        </article>
+        <article class="food-card" data-tilt>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1606756792223-1c4e4b2d7a0a?auto=format&fit=crop&w=800&q=80" alt="Butter Chicken">
+          <div class="info">
+            <h4>Butter Chicken <span class="price">$16</span></h4>
+            <p>Rich tomato cream curry, tender chicken.</p>
+          </div>
+        </article>
+        <article class="food-card" data-tilt>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1604908177053-e28a7a6d4d07?auto=format&fit=crop&w=800&q=80" alt="Paneer Tikka">
+          <div class="info">
+            <h4>Paneer Tikka <span class="price">$14</span></h4>
+            <p>Smoky marinated paneer, charred peppers.</p>
+          </div>
+        </article>
+        <article class="food-card" data-tilt>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1601050691140-1117b39d4f76?auto=format&fit=crop&w=800&q=80" alt="Gourmet Burger">
+          <div class="info">
+            <h4>Gourmet Burger <span class="price">$19</span></h4>
+            <p>Beef patty, truffle aioli, brioche bun.</p>
+          </div>
+        </article>
+        <article class="food-card" data-tilt>
+          <img loading="lazy" src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80" alt="Chocolate Lava Cake">
+          <div class="info">
+            <h4>Chocolate Lava Cake <span class="price">$10</span></h4>
+            <p>Melting center, vanilla bean ice cream.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Signature Menu -->
+    <section id="menu" class="menu container">
+      <h3 class="section-title">Signature Menu</h3>
+      <div class="menu-filters">
+        <button class="filter active" data-cat="all">All</button>
+        <button class="filter" data-cat="starters">Starters</button>
+        <button class="filter" data-cat="main">Main Course</button>
+        <button class="filter" data-cat="desserts">Desserts</button>
+        <button class="filter" data-cat="beverages">Beverages</button>
+      </div>
+      <div class="menu-grid">
+        <!-- Items with data-cat values -->
+        <div class="menu-item" data-cat="starters">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1604908177175-d2bc3d0b4f4e?auto=format&fit=crop&w=800&q=80" alt="Paneer Tikka">
+          <div><h4>Paneer Tikka</h4><p>Spiced and charred to perfection.</p></div>
+        </div>
+        <div class="menu-item" data-cat="starters">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?auto=format&fit=crop&w=800&q=80" alt="Crispy Corn">
+          <div><h4>Crispy Corn</h4><p>Crispy tossed corn with spice dust.</p></div>
+        </div>
+        <div class="menu-item" data-cat="starters">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1548365328-8f2eecf7d3a9?auto=format&fit=crop&w=800&q=80" alt="Garlic Bread">
+          <div><h4>Garlic Bread</h4><p>Buttery, herbed, and oven-finished.</p></div>
+        </div>
+        <div class="menu-item" data-cat="main">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1606756792223-1c4e4b2d7a0a?auto=format&fit=crop&w=800&q=80" alt="Butter Chicken">
+          <div><h4>Butter Chicken</h4><p>Creamy, aromatic, and tender.</p></div>
+        </div>
+        <div class="menu-item" data-cat="main">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1604908177522-8ef8c45b1f59?auto=format&fit=crop&w=800&q=80" alt="Truffle Pasta">
+          <div><h4>Truffle Pasta</h4><p>Luxurious truffle drizzle and parmesan.</p></div>
+        </div>
+        <div class="menu-item" data-cat="main">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1548365328-8f2eecf7d3a9?auto=format&fit=crop&w=800&q=80" alt="Exotic Pizza">
+          <div><h4>Exotic Pizza</h4><p>Unusual toppings, perfectly blistered crust.</p></div>
+        </div>
+        <div class="menu-item" data-cat="desserts">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80" alt="Chocolate Lava Cake">
+          <div><h4>Chocolate Lava Cake</h4><p>Warm molten chocolate indulgence.</p></div>
+        </div>
+        <div class="menu-item" data-cat="desserts">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80" alt="Tiramisu">
+          <div><h4>Tiramisu</h4><p>Classic coffee-soaked delight.</p></div>
+        </div>
+        <div class="menu-item" data-cat="beverages">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1549592864-9bcf2f0d0a3f?auto=format&fit=crop&w=800&q=80" alt="Cold Coffee">
+          <div><h4>Cold Coffee</h4><p>Rich and creamy with espresso kick.</p></div>
+        </div>
+        <div class="menu-item" data-cat="beverages">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Mojito">
+          <div><h4>Mojito</h4><p>Refreshing mint, lime, and a touch of sugar.</p></div>
+        </div>
+        <div class="menu-item" data-cat="beverages">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1542444459-db2c9b19f3bb?auto=format&fit=crop&w=800&q=80" alt="Fruit Punch">
+          <div><h4>Fruit Punch</h4><p>Seasonal fruits blended with citrus.</p></div>
+        </div>
+        <div class="menu-item" data-cat="main">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1600722170553-c3bf1b7f6ab7?auto=format&fit=crop&w=800&q=80" alt="Paneer Lababdar">
+          <div><h4>Paneer Lababdar</h4><p>Creamy tomato, rich spices, soft paneer.</p></div>
+        </div>
+        <div class="menu-item" data-cat="main">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1604908177522-8ef8c45b1f59?auto=format&fit=crop&w=800&q=80" alt="Exotic Pizza">
+          <div><h4>Exotic Pizza</h4><p>Hand-stretched, unique toppings, blistered crust.</p></div>
+        </div>
+        <div class="menu-item" data-cat="desserts">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=80" alt="Cheesecake">
+          <div><h4>Cheesecake</h4><p>Creamy baked cheesecake with berry compote.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specials -->
+    <section id="specials" class="specials" style="background-image: url('https://images.unsplash.com/photo-1606756792223-1c4e4b2d7a0a?auto=format&fit=crop&w=2000&q=80');">
+      <div class="container specials-inner">
+        <h3 class="section-title">Chef's Specials</h3>
+        <p class="lead">Experience our premium seasonal creations.</p>
+        <div class="specials-grid">
+          <div class="special-card">
+            <h4>Ocean Truffle Risotto</h4>
+            <p>Seafood, saffron, black truffle pearls.</p>
+            <a href="#reservation" class="btn">Book Now</a>
+          </div>
+          <div class="special-card">
+            <h4>Smoked Lamb Roulade</h4>
+            <p>Slow cooked, herb jus, charred citrus.</p>
+            <a href="#reservation" class="btn">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hunger Trigger -->
+    <section class="hunger container">
+      <div class="hunger-inner">
+        <div class="text">
+          <h3>Fresh Ingredients. Magical Flavours.</h3>
+          <p>We source the finest produce and transform it into unforgettable cuisine — every plate tells a story.</p>
+        </div>
+        <div class="hunger-image">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1512058564366-c9e3f9f2a1b3?auto=format&fit=crop&w=1200&q=80" alt="Cinematic food plate">
+          <div class="steam-overlay" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="gallery container">
+      <h3 class="section-title">Gallery</h3>
+      <div class="masonry">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Restaurant interior" data-large>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1504674900247-dff0f9f6f1f9?auto=format&fit=crop&w=800&q=80" alt="Chef plating" data-large>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1543353071-087092ec393f?auto=format&fit=crop&w=800&q=80" alt="Gourmet dish" data-large>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?auto=format&fit=crop&w=800&q=80" alt="Dessert" data-large>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1542444459-db2c9b19f3bb?auto=format&fit=crop&w=800&q=80" alt="Mocktail" data-large>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1516685304081-de7947d419d6?auto=format&fit=crop&w=800&q=80" alt="Fresh ingredients" data-large>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why container">
+      <h3 class="section-title">Why Choose Us</h3>
+      <div class="why-grid">
+        <div class="why-card">Fresh Ingredients</div>
+        <div class="why-card">Expert Chefs</div>
+        <div class="why-card">Premium Quality</div>
+        <div class="why-card">Fast Delivery</div>
+        <div class="why-card">Made With Passion</div>
+      </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats container">
+      <div class="stat-grid">
+        <div class="stat"><span class="num" data-target="50000">0</span><p>Meals Served</p></div>
+        <div class="stat"><span class="num" data-target="10000">0</span><p>Happy Customers</p></div>
+        <div class="stat"><span class="num" data-target="25">0</span><p>Signature Dishes</p></div>
+        <div class="stat"><span class="num" data-target="49">0</span><p>Average Rating</p></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about container">
+      <div class="about-inner">
+        <div class="about-image"><img loading="lazy" src="https://images.unsplash.com/photo-1498654202174-2b8b7f12e3b0?auto=format&fit=crop&w=1000&q=80" alt="Chef plating"></div>
+        <div class="about-text">
+          <h3>About Foody Moody</h3>
+          <p>Born from a love of taste and memory, Foody Moody blends culinary mastery with heartfelt hospitality. Our chefs craft each plate with emotion, history, and the finest ingredients — an experience that lingers.</p>
+          <a href="#reservation" class="btn">Reserve an Experience</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials container">
+      <h3 class="section-title">Testimonials</h3>
+      <div class="carousel">
+        <div class="slide active">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="Customer 1">
+          <p>"An unforgettable dinner — each course was poetry."</p>
+          <h4>— Maya R.</h4>
+        </div>
+        <div class="slide">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1545996124-1b0b1f4b1d59?auto=format&fit=crop&w=200&q=80" alt="Customer 2">
+          <p>"Ambience and flavors in perfect harmony."</p>
+          <h4>— Arthur P.</h4>
+        </div>
+        <div class="slide">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=200&q=80" alt="Customer 3">
+          <p>"The best restaurant experience I've had this year."</p>
+          <h4>— Lina S.</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation -->
+    <section id="reservation" class="reservation container">
+      <h3 class="section-title">Reservation</h3>
+      <form id="reservation-form" class="res-form" novalidate>
+        <div class="row">
+          <input type="text" name="name" placeholder="Name" required>
+          <input type="tel" name="phone" placeholder="Phone" required>
+        </div>
+        <div class="row">
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="date" name="date" required>
+        </div>
+        <div class="row">
+          <input type="time" name="time" required>
+          <input type="number" name="guests" placeholder="Guests" min="1" value="2" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Book Table</button>
+      </form>
+      <div id="res-success" class="res-success" aria-hidden="true">
+        <div class="check">✓</div>
+        <p>Reservation Confirmed — We look forward to serving you!</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact container">
+      <h3 class="section-title">Contact</h3>
+      <div class="contact-grid">
+        <div class="card">Address<p>123 Gourmet Lane, Flavor City</p></div>
+        <div class="card">Phone<p>+1 (555) 123-4567</p></div>
+        <div class="card">Email<p>hello@foodymoody.example</p></div>
+        <div class="card">Map<p>Google Maps placeholder</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">
+        <h4>Foody Moody</h4>
+        <p>Every Bite Tells A Story</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#specials">Specials</a>
+        <a href="#reservation">Reservation</a>
+      </div>
+      <div class="newsletter">
+        <form id="newsletter" novalidate>
+          <input type="email" placeholder="Your email" required>
+          <button class="btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="credits">© <span id="year"></span> Foody Moody — All rights reserved.</div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <div class="lightbox-inner"><img src="" alt="" /><button class="close">✕</button></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
